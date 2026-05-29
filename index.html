@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="es-CO" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mis Marías Al Carbón | Luxury Steakhouse & Premium Street Food</title>
+    
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Mis Marias Al Carbón",
+      "image": "https://res.cloudinary.com/dfj0ckm10/image/upload/q_auto/f_auto/v1779911731/ChatGPT_Image_May_27_2026_02_55_11_PM_xu2k4b.png",
+      "priceRange": "$$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Calle Principal #12-34",
+        "addressLocality": "Mosquera",
+        "addressRegion": "Cundinamarca",
+        "addressCountry": "CO"
+      }
+    }
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0b0907',
+                        charcoal: '#120d08',
+                        smoke: '#1a120d',
+                        gold: '#F5C451',
+                        champagne: '#FFE6A7',
+                        golddim: '#8b7324',
+                        copper: '#B87333',
+                        fire: '#C2410C', /* Fire sofisticado */
+                        cream: '#f5f1e8',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                        display: ['"Anton"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Safe Areas for iOS */
+        :root {
+            --safe-top: env(safe-area-inset-top);
+            --safe-bottom: env(safe-area-inset-bottom);
+        }
+
+        /* Base & Resets */
+        html {
+            background: #0b0907;
+        }
+
+        html, body {
+            width: 100%;
+            overflow-x: clip;
+        }
+
+        body {
+            background-color: #0b0907;
+            background: radial-gradient(circle at top, rgba(245,196,81,0.08), transparent 35%), linear-gradient(180deg, #120d08 0%, #0b0907 100%);
+            color: #f5f1e8;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+            overscroll-behavior-y: none;
+        }
+
+        ::-webkit-scrollbar { display: none; }
+        
+        * { 
+            -ms-overflow-style: none; 
+            scrollbar-width: none; 
+            backface-visibility: hidden;
+        }
+
+        ::selection {
+            background: #F5C451;
+            color: #0b0907;
+        }
+
+        /* Rendimiento: Optimización de renderizado */
+        img, video {
+            content-visibility: auto;
+        }
+        section {
+            contain: layout paint;
+        }
+
+        /* Botones Mobile Perfectos & Inputs Pro */
+        button, a, input, select {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        button:focus, a:focus, input:focus, select:focus {
+            outline: none;
+        }
+
+        @media (max-width: 767px) {
+            .btn-luxury, .btn-luxury-solid, button, a {
+                min-height: 48px;
+            }
+            input, select {
+                min-height: 52px;
+                font-size: 16px !important;
+            }
+        }
+
+        /* Cinematic Overlays, Textures & Depth */
+        .carbon-texture {
+            position: fixed; inset: 0; z-index: 8999; pointer-events: none;
+            background-image: url('https://images.unsplash.com/photo-1546484396-fb3fc6f95f98?auto=format&fit=crop&w=1200&q=65');
+            background-size: cover; background-position: center;
+            opacity: 0.025; mix-blend-mode: overlay;
+        }
+
+        @keyframes grain {
+            0%, 100% { transform: translate(0, 0); }
+            20% { transform: translate(-1%, 1%); }
+            40% { transform: translate(1%, -1%); }
+            60% { transform: translate(-1%, 2%); }
+            80% { transform: translate(1%, -2%); }
+        }
+
+        .film-grain {
+            position: fixed; z-index: 9000; pointer-events: none; opacity: 0.035;
+            background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+            top: -5%; left: -5%; width: 110%; height: 110%;
+            animation: grain 0.4s steps(2) infinite;
+            will-change: transform;
+        }
+
+        @keyframes smokePan {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-5%, -5%) scale(1.05); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        .smoke-layer {
+            position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background-image: url('https://images.unsplash.com/photo-1509631179647-0c114c39f77e?auto=format&fit=crop&w=2000&q=65');
+            background-size: cover; opacity: 0.06; mix-blend-mode: screen;
+            filter: grayscale(100%) contrast(150%);
+            animation: smokePan 60s linear infinite; pointer-events: none;
+            will-change: transform;
+        }
+
+        /* Cortafuegos de Rendimiento Mobile */
+        @media (max-width: 767px) {
+            .film-grain,
+            .carbon-texture,
+            .smoke-layer {
+                display: none !important;
+            }
+        }
+
+        /* Color Grading del Video Hero Premium */
+        #hero-bg video {
+            filter: brightness(0.82) contrast(1.18) saturate(1.05) sepia(0.12) hue-rotate(-4deg);
+        }
+
+        /* Typography Utilities */
+        .text-stroke {
+            -webkit-text-stroke: 1px rgba(245, 241, 232, 0.2);
+            color: transparent;
+        }
+
+        .navbar-glass {
+            background-color: rgba(26, 18, 13, 0.45);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(245, 196, 81, 0.08);
+            box-shadow: 0 10px 40px rgba(0,0,0,.4), 0 0 80px rgba(245,196,81,.06);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+        }
+
+        /* Loader */
+        #loader {
+            position: fixed; inset: 0; background: #0b0907; z-index: 10001;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+
+        /* Premium Buttons with smooth micro-interactions */
+        .btn-luxury {
+            position: relative; overflow: hidden;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+        }
+        .btn-luxury span { position: relative; z-index: 2; transition: color 0.4s ease; }
+        .btn-luxury::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 0%;
+            background: #F5C451; z-index: 1; transition: height 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .btn-luxury:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(245, 196, 81, 0.1);
+        }
+        .btn-luxury:hover span { color: #0b0907; }
+        .btn-luxury:hover::after { height: 100%; }
+
+        /* Solid Luxury Button with Cream Hover Fill */
+        .btn-luxury-solid {
+            position: relative; overflow: hidden;
+            background-color: #F5C451;
+            border: 1px solid #F5C451;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+        }
+        .btn-luxury-solid span { position: relative; z-index: 2; transition: color 0.4s ease; color: #0b0907; }
+        .btn-luxury-solid::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 0%;
+            background: #f5f1e8; z-index: 1; transition: height 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .btn-luxury-solid:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(245, 196, 81, 0.3);
+        }
+        .btn-luxury-solid:hover span { color: #0b0907; }
+        .btn-luxury-solid:hover::after { height: 100%; }
+        
+        /* Lenis base classes */
+        html.lenis { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto; }
+
+        /* Fullscreen Mobile Menu styling */
+        #mobile-menu-overlay {
+            clip-path: circle(0% at 90% 5%);
+            transition: clip-path 0.75s cubic-bezier(0.76, 0, 0.24, 1);
+        }
+        #mobile-menu-overlay.active {
+            clip-path: circle(150% at 90% 5%);
+        }
+
+        /* Custom Cursor only on Desktop */
+        @media (min-width: 768px) {
+            .custom-cursor {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 32px;
+                height: 32px;
+                border: 1.5px solid rgba(245, 196, 81, 0.45);
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 99999;
+                transform: translate3d(-50%, -50%, 0);
+                transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s;
+            }
+            .custom-cursor-dot {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 6px;
+                height: 6px;
+                background-color: #F5C451;
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 100000;
+                transform: translate3d(-50%, -50%, 0);
+                transition: transform 0.1s ease-out;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-dark">
+
+    <!-- SCROLL PROGRESS BAR -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-[2.5px] bg-gradient-to-r from-gold via-fire to-gold z-[10000] w-0 transition-all duration-75"></div>
+
+    <!-- GLOBAL FIRE LIGHT (Oculto en mobile para mejor rendimiento) -->
+    <div id="ambient-fire-light" class="fixed inset-0 pointer-events-none z-[1] hidden md:block transition-all duration-1000" style="background: radial-gradient(circle at 20% 30%, rgba(194,65,12,.08), transparent 30%), radial-gradient(circle at 80% 70%, rgba(245,196,81,.05), transparent 40%); mix-blend-mode: screen;"></div>
+
+    <!-- Custom Cursor elements (Desktop Only) -->
+    <div id="custom-cursor" class="custom-cursor hidden md:block"></div>
+    <div id="custom-cursor-dot" class="custom-cursor-dot hidden md:block"></div>
+
+    <!-- Embers Canvas (Oculto en mobile por JS y CSS) -->
+    <canvas id="fire-embers" class="fixed inset-0 pointer-events-none z-10 opacity-30 hidden md:block"></canvas>
+    
+    <!-- Textura Global Carbon + Film Grain Dinámico (Desactivados en móvil por CSS) -->
+    <div class="carbon-texture"></div>
+    <div class="film-grain"></div>
+
+    <!-- Cinematic Preloader -->
+    <div id="loader" class="flex items-center justify-center">
+        <div class="relative overflow-hidden mb-8">
+            <img decoding="async" src="https://res.cloudinary.com/dfj0ckm10/image/upload/q_auto/f_auto/v1779911731/ChatGPT_Image_May_27_2026_02_55_11_PM_xu2k4b.png" alt="Logo" class="w-24 md:w-32 filter brightness-150 animate-pulse">
+        </div>
+        <div class="w-48 h-[1px] bg-white/10 overflow-hidden rounded-[2rem]">
+            <div id="loader-progress" class="h-full bg-gold w-0 rounded-[2rem]"></div>
+        </div>
+    </div>
+
+    <!-- Navbar Minimal Editorial & High Contrast -->
+    <header id="navbar" class="fixed top-3 md:top-4 left-1/2 -translate-x-1/2 z-[9999] w-[94%] md:w-[92%] max-w-6xl transition-all duration-[1s] ease-[cubic-bezier(0.19,1,0.22,1)] opacity-0 translate-y-[-20px]">
+        <div class="navbar-glass flex items-center justify-between px-4 md:px-6 py-3 md:py-4 rounded-[1.6rem] md:rounded-[2rem]">
+            <a href="#" class="hover-target">
+                <!-- Logo con tamaño aumentado y ligeramente desviado para asimetría -->
+                <img decoding="async" src="https://res.cloudinary.com/dfj0ckm10/image/upload/q_auto/f_auto/v1779911731/ChatGPT_Image_May_27_2026_02_55_11_PM_xu2k4b.png" class="w-16 md:w-24 filter brightness-150 -translate-y-1 transition-transform duration-300 hover:scale-105" alt="Mis Marías">
+            </a>
+
+            <nav class="hidden md:flex items-center gap-12 font-sans text-[11px] uppercase tracking-[0.25em] text-cream/80">
+                <a href="#inicio" class="hover-target hover:text-gold transition-colors duration-300">Inicio</a>
+                <a href="#menu" class="hover-target hover:text-gold transition-colors duration-300">Menú</a>
+                <a href="#experiencia" class="hover-target hover:text-gold transition-colors duration-300">Experiencia</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <!-- Sountrack Toggle (Web Audio API Synthesized Fire) -->
+                <button id="audio-toggle" class="hover-target flex items-center justify-center gap-2 font-sans text-[10px] uppercase tracking-widest text-cream/60 hover:text-gold transition-colors p-2" title="Activar sonido ambiente">
+                    <span id="audio-status-label" class="hidden sm:inline">Ambiente</span>
+                    <i id="audio-icon" class="ph ph-speaker-slash text-base"></i>
+                </button>
+                <a href="#reservas" class="hidden md:inline-flex hover-target font-sans text-[11px] uppercase tracking-[0.3em] text-gold border border-gold/30 px-6 py-3 rounded-[2rem] hover:bg-gold hover:text-dark transition-all duration-300">
+                    Reservar
+                </a>
+                <button id="hamburger-menu-btn" class="md:hidden text-white text-2xl hover-target p-2 focus:outline-none" aria-label="Abrir menú">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- FULLSCREEN CINEMATIC MOBILE MENU -->
+    <div id="mobile-menu-overlay" class="fixed inset-0 bg-[#0b0907]/98 backdrop-blur-2xl z-[10000] flex flex-col justify-between p-8 md:hidden pointer-events-none">
+        <!-- Close Header -->
+        <div class="flex justify-between items-center">
+            <img src="https://res.cloudinary.com/dfj0ckm10/image/upload/q_auto/f_auto/v1779911731/ChatGPT_Image_May_27_2026_02_55_11_PM_xu2k4b.png" alt="Logo" class="w-12 filter brightness-150">
+            <button id="close-menu-btn" class="text-white text-3xl p-2 focus:outline-none">
+                <i class="ph ph-x"></i>
+            </button>
+        </div>
+
+        <!-- Giant Links -->
+        <nav class="flex flex-col gap-8 my-auto pl-4">
+            <a href="#inicio" class="mobile-nav-link text-5xl font-display uppercase tracking-tight text-cream hover:text-gold transition-colors">Inicio</a>
+            <a href="#story-section" class="mobile-nav-link text-5xl font-display uppercase tracking-tight text-cream hover:text-gold transition-colors">Nosotros</a>
+            <a href="#menu" class="mobile-nav-link text-5xl font-display uppercase tracking-tight text-cream hover:text-gold transition-colors">Menú</a>
+            <a href="#experiencia" class="mobile-nav-link text-5xl font-display uppercase tracking-tight text-cream hover:text-gold transition-colors">Atmósfera</a>
+            <a href="#reservas" class="mobile-nav-link text-5xl font-display uppercase tracking-tight text-gold hover:text-cream transition-colors">Reservas</a>
+        </nav>
+
+        <!-- Social Handles & Location -->
+        <div class="flex flex-col gap-6 border-t border-white/5 pt-8 pl-4">
+            <p class="font-sans text-xs tracking-widest text-cream/40 uppercase">Mosquera, Cundinamarca</p>
+            <div class="flex gap-8 font-sans text-xs uppercase tracking-widest text-cream/60">
+                <a href="https://instagram.com" target="_blank" class="hover:text-gold">Instagram</a>
+                <a href="https://tiktok.com" target="_blank" class="hover:text-gold">TikTok</a>
+                <a href="https://wa.me/573142017382?text=%C2%A1Hola%2C%20Mis%20Mar%C3%ADas%20Al%20Carb%C3%B3n%21%20Me%20gustar%C3%ADa%20vivir%20la%20experiencia%20y%20solicitar%20un%20pedido%20o%20reservar%20una%20mesa." target="_blank" class="hover:text-gold text-gold">WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Persistent Sticky Mobile CTA (Only Mobile, Hidden on scroll down, active on scroll up) -->
+    <div id="mobile-sticky-cta" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[9995] w-[90%] md:hidden transition-all duration-500 translate-y-[150%] opacity-0">
+        <a href="https://wa.me/573142017382?text=%C2%A1Hola%2C%20Mis%20Mar%C3%ADas%20Al%20Carb%C3%B3n%21%20Me%20gustar%C3%ADa%20vivir%20la%20experiencia%20y%20solicitar%20un%20pedido%20o%20reservar%20una%20mesa." target="_blank" class="flex items-center justify-between bg-gold text-dark font-sans font-bold uppercase tracking-wider text-xs px-6 py-4.5 rounded-[1.6rem] shadow-[0_15px_30px_rgba(245,196,81,0.35)]">
+            <span>Pide por WhatsApp</span>
+            <div class="flex items-center gap-2">
+                <span class="text-[10px] text-dark/70 font-normal">Sabor al Carbón</span>
+                <i class="ph-fill ph-whatsapp text-lg"></i>
+            </div>
+        </a>
+    </div>
+
+    <!-- Floating WhatsApp (Desktop Only) - z-index arreglado para evitar que lo cubra el film-grain -->
+    <a href="https://wa.me/573142017382?text=%C2%A1Hola%2C%20Mis%20Mar%C3%ADas%20Al%20Carb%C3%B3n%21%20Me%20gustar%C3%ADa%20vivir%20la%20experiencia%20y%20solicitar%20un%20pedido%20o%20reservar%20una%20mesa." target="_blank" class="hover-target fixed bottom-10 right-10 z-[9995] hidden md:flex items-center justify-center w-14 h-14 rounded-full border border-gold/30 bg-[#120d08]/90 backdrop-blur-md shadow-[0_0_30px_rgba(245,196,81,0.2)] group transition-all duration-300 hover:scale-110 hover:border-gold hover:shadow-[0_0_40px_rgba(245,196,81,0.4)]">
+        <i class="ph ph-whatsapp text-2xl text-cream group-hover:text-[#25D366] transition-colors relative z-10"></i>
+    </a>
+
+    <!-- 1. HERO FASHION CAMPAIGN (Fast Editorial) -->
+    <section id="inicio" class="relative h-[100dvh] w-full flex flex-col justify-center items-center overflow-hidden bg-dark">
+        <!-- Background Video con Color Grading Fuerte y Preload Metadata -->
+        <div class="absolute inset-0 w-full h-full scale-105 md:scale-110" id="hero-bg">
+            <video autoplay loop muted playsinline preload="metadata" class="w-full h-full object-cover">
+                <source src="https://res.cloudinary.com/dfj0ckm10/video/upload/q_auto/f_auto/v1779911800/IMG_3384_m0d4rv.mov" type="video/mp4">
+            </video>
+        </div>
+        
+        <!-- Máscaras de Contraste Caliente (Menos capas en móvil) -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-[#0b0907]/20 to-[#0b0907]/90 z-0"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(245,196,81,0.18),transparent_45%)] z-0 hidden md:block"></div>
+        
+        <!-- Massive Blur Glow (Solo Desktop) -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gold/10 blur-[140px] rounded-full pointer-events-none z-0 hidden md:block"></div>
+        
+        <!-- Detalle Lateral Rotado -->
+        <div class="absolute top-[18%] left-[8%] hidden md:block z-30">
+            <p class="font-sans text-[11px] uppercase tracking-[0.4em] text-champagne/40 rotate-[-90deg] origin-left mix-blend-screen">
+                Luxury Street Food
+            </p>
+        </div>
+
+        <!-- Content Fashion Asimétrico - Jerarquía Clara -->
+        <div class="relative z-20 w-full px-6 flex flex-col items-center md:items-start text-center md:text-left mt-12 md:pl-[8vw]">
+            <div class="space-y-4 md:space-y-6 max-w-5xl hero-content relative w-full">
+                
+                <p class="uppercase tracking-[0.25em] md:tracking-[0.6em] text-gold text-[11px] md:text-[10px] opacity-90 md:ml-2">
+                    Street Food Premium • Mosquera
+                </p>
+
+                <!-- Tipografía Gigante (Jerarquía separada y responsiva) -->
+                <h1 class="text-[17vw] sm:text-[15vw] md:text-[11vw] leading-[0.8] uppercase text-cream tracking-[-0.04em] font-display font-black relative z-10 drop-shadow-2xl">
+                    Mis Marías
+                    <span class="block text-gold leading-[0.9] uppercase tracking-[0.2em] md:tracking-[0.4em] opacity-100 mt-2 md:mt-4 text-[6vw] md:text-[5vw] drop-shadow-lg">
+                        AL CARBÓN
+                    </span>
+                </h1>
+
+                <!-- Texto de soporte -->
+                <p class="max-w-lg mx-auto md:mx-0 text-[14px] md:text-[15px] text-cream/70 font-normal leading-[1.6] md:leading-[1.8] md:ml-32 drop-shadow-md">
+                    Hamburguesas artesanales, fuego real y cortes premium en una experiencia visual y gastronómica inolvidable.
+                </p>
+
+                <!-- Botones Tap Area Grande -->
+                <div class="flex flex-col sm:flex-row gap-5 md:gap-6 justify-center md:justify-start pt-6 md:pt-8 md:pl-32">
+                    <!-- Botón "Ver Menú" Sólido Amarillo / Oro para Altísimo Contraste y Conversión -->
+                    <a href="#menu" class="hover-target btn-luxury-solid px-10 md:px-12 py-4 md:py-4.5 rounded-[2rem] inline-flex justify-center items-center w-full sm:w-auto shadow-[0_10px_30px_rgba(245,196,81,0.25)] transition-all duration-300 hover:scale-[1.02]">
+                        <span class="font-sans text-[12px] md:text-[11px] uppercase tracking-[0.25em] font-bold">Ver Menú</span>
+                    </a>
+                    <a href="#reservas" class="hover-target px-10 md:px-12 py-4 md:py-4.5 rounded-[2rem] border border-white/20 hover:border-gold/50 transition-colors duration-500 font-sans text-[12px] md:text-[11px] uppercase tracking-[0.25em] text-cream inline-flex justify-center items-center w-full sm:w-auto backdrop-blur-sm">
+                        Reservar Mesa
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-6 md:bottom-8 flex flex-col items-center gap-2 md:gap-3 opacity-40">
+            <div class="w-[1px] h-10 md:h-12 bg-gradient-to-b from-champagne to-transparent animate-pulse"></div>
+            <span class="font-sans text-[10px] md:text-[9px] uppercase tracking-[0.25em] md:tracking-[0.3em] text-champagne">Scroll</span>
+        </div>
+    </section>
+
+    <!-- 2. STORYTELLING (Warm Moody Space - Real local photography) -->
+    <section id="story-section" class="relative md:h-[120vh] flex items-center justify-center overflow-hidden py-32 md:py-64" style="background: linear-gradient(180deg, #0b0907 0%, #120d08 40%, #0b0907 100%);">
+        
+        <!-- Ambient Light & Smoke (Ocultos en móvil) -->
+        <div class="absolute top-0 left-[-10%] w-[600px] h-[600px] bg-gold/5 blur-[140px] rounded-full pointer-events-none gs-parallax hidden md:block" data-speed="0.85"></div>
+        <div class="smoke-layer gs-parallax hidden md:block" data-speed="1.15"></div>
+
+        <div class="max-w-7xl w-full mx-auto px-6 md:px-12 relative z-10 flex flex-col md:flex-row items-center gap-12 md:gap-32">
+            
+            <div class="w-full md:w-1/2 h-[40vh] md:h-[70vh] relative overflow-hidden rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.7)]" id="story-img-container">
+                <div class="absolute inset-0 bg-[#0b0907] z-10 hidden md:block" id="story-img-overlay"></div>
+                <!-- Filtros cálidos sobre imagen -->
+                <div class="absolute inset-0 bg-[#120d08]/10 z-[5] mix-blend-multiply pointer-events-none"></div>
+                <!-- FOTO REAL DEL NEGOCIO / PARRILLA: IMG_3379.jpg -->
+                <img decoding="async" src="IMG_3379.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=65';" alt="Carne premium" class="w-full h-full object-cover scale-100 md:scale-125 filter contrast-115 saturate-115">
+            </div>
+
+            <div class="w-full md:w-1/2 space-y-6 md:space-y-10 md:pr-12">
+                <span class="font-sans uppercase tracking-[0.25em] md:tracking-[0.6em] text-fire text-[11px] md:text-[9px] inline-block border-b border-fire/20 pb-2 md:pb-3 story-reveal opacity-90">Capítulo I</span>
+                <h3 class="text-4xl md:text-6xl font-serif font-bold leading-[1.05] tracking-tight story-reveal text-cream">
+                    La brasa real.<br>
+                    <span class="italic text-gold font-semibold">El sabor absoluto.</span>
+                </h3>
+                <p class="font-sans font-normal text-cream/70 md:text-cream/60 text-[14px] md:text-[15px] leading-[1.6] md:leading-[1.8] max-w-md story-reveal">
+                    Cada corte es seleccionado meticulosamente de productores locales y sellado bajo fuego real de madera seleccionada. En Mis Marías, honramos el humo, la sazón ancestral y la alta cocina contemporánea.
+                </p>
+                <div class="pt-4 md:pt-6 story-reveal">
+                    <a href="#menu" class="hover-target font-sans text-[11px] md:text-[10px] tracking-[0.25em] md:tracking-[0.3em] uppercase text-cream border-b border-cream/20 pb-2 hover:text-gold hover:border-gold transition-colors duration-300">
+                        Descubrir la carta
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. MENÚ EDITORIAL RUNWAY -->
+    <section id="menu" class="py-32 md:py-64 relative" style="background: radial-gradient(circle at top left, rgba(245,196,81,0.04), transparent 40%), linear-gradient(180deg, #0b0907 0%, #120d08 100%);">
+        
+        <!-- Embers Glow Detrás de las Cards -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(194,65,12,0.08),transparent_60%)] pointer-events-none hidden md:block"></div>
+
+        <div class="max-w-[90rem] mx-auto w-full px-6 md:px-12 relative z-10">
+            
+            <div class="flex flex-col items-center text-center mb-16 md:mb-32">
+                <h2 class="text-[11px] md:text-[10px] font-sans uppercase tracking-[0.25em] md:tracking-[0.6em] text-gold mb-4 md:mb-6 opacity-90">Street Luxury Selection</h2>
+                <h3 class="text-6xl md:text-[8vw] font-display uppercase tracking-[-0.04em] leading-none mb-8 md:mb-12 text-cream">El Menú</h3>
+                
+                <div class="flex flex-wrap justify-center gap-3 md:gap-5 font-sans text-[11px] md:text-[10px] tracking-[0.25em] md:tracking-[0.3em] uppercase">
+                    <button class="hover-target px-6 md:px-8 py-3.5 md:py-4.5 rounded-[2rem] border border-gold text-dark bg-gold cat-btn active font-semibold" data-cat="hamburguesas">Hamburguesas</button>
+                    <button class="hover-target px-6 md:px-8 py-3.5 md:py-4.5 rounded-[2rem] border border-white/5 text-cream/60 md:text-cream/40 hover:border-white/20 hover:text-cream transition-colors duration-300 cat-btn" data-cat="perros">Perros</button>
+                    <button class="hover-target px-6 md:px-8 py-3.5 md:py-4.5 rounded-[2rem] border border-white/5 text-cream/60 md:text-cream/40 hover:border-white/20 hover:text-cream transition-colors duration-300 cat-btn" data-cat="salchipapas">Salchipapas</button>
+                    <button class="hover-target px-6 md:px-8 py-3.5 md:py-4.5 rounded-[2rem] border border-white/5 text-cream/60 md:text-cream/40 hover:border-white/20 hover:text-cream transition-colors duration-300 cat-btn" data-cat="bebidas">Bebidas</button>
+                </div>
+            </div>
+
+            <!-- Grid de Menú Desnudo Fashion -->
+            <div id="editorial-menu-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-x-16 md:gap-y-32">
+                <!-- Se inyecta vía JS -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. ATMÓSFERA EDITORIAL (Real local images in high contrast with luminosity hovers) -->
+    <section id="experiencia" class="py-32 md:py-64 relative overflow-hidden transition-all duration-1000" style="background: linear-gradient(180deg, #120d08 0%, #0b0907 100%);">
+        
+        <div class="absolute bottom-[-10%] right-[-10%] w-[700px] h-[700px] bg-fire/8 blur-[160px] rounded-full pointer-events-none gs-parallax hidden md:block" data-speed="0.8"></div>
+
+        <div class="text-center mb-16 md:mb-32 px-6 relative z-10">
+            <h2 class="text-5xl md:text-[7vw] font-display uppercase tracking-[-0.04em] text-cream">Atmósfera</h2>
+            <p class="font-sans text-[11px] md:text-[9px] uppercase tracking-[0.25em] md:tracking-[0.6em] text-gold mt-4 md:mt-6 opacity-90">Fuego, Humo y Diseño</p>
+        </div>
+
+        <div class="max-w-[100rem] mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-24">
+                <!-- Imagen Real 1: IMG_3380.jpg (La parrilla, el fuego real) -->
+                <div class="overflow-hidden rounded-[2rem] hover-target group shadow-2xl relative">
+                    <img decoding="async" loading="lazy" src="IMG_3380.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1000&q=65';" alt="Parrilla real al carbón" class="w-full h-[50vh] md:h-[100vh] object-cover gs-parallax scale-100 group-hover:scale-105 transition-all duration-[1s] ease-out mix-blend-luminosity md:group-hover:mix-blend-normal filter contrast-115 saturate-115" data-speed="0.95">
+                    <div class="absolute bottom-6 left-6 z-20 font-display text-white uppercase tracking-wider text-xl sm:text-2xl drop-shadow-md">Brasas e Identidad</div>
+                </div>
+                <!-- Imagen Real 2: IMG_3391.jpg (Hamburguesas en elaboración) -->
+                <div class="overflow-hidden rounded-[2rem] hover-target group md:mt-48 shadow-2xl relative">
+                    <img decoding="async" loading="lazy" src="IMG_3391.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=1000&q=65';" alt="Nuestra preparación premium" class="w-full h-full object-cover gs-parallax scale-100 group-hover:scale-105 transition-all duration-[1s] ease-out mix-blend-luminosity md:group-hover:mix-blend-normal filter contrast-115 saturate-115" data-speed="1.05">
+                    <div class="absolute bottom-6 left-6 z-20 font-display text-white uppercase tracking-wider text-xl sm:text-2xl drop-shadow-md">Pasión Artesanal</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. RESERVAS -->
+    <section id="reservas" class="py-32 md:py-64 flex items-center justify-center relative overflow-hidden transition-all duration-1000" style="background: linear-gradient(180deg, #0b0907 0%, #120d08 100%);">
+        
+        <div class="absolute top-[10%] left-[-10%] w-[600px] h-[600px] bg-gold/5 blur-[150px] rounded-full pointer-events-none gs-parallax hidden md:block" data-speed="1.1"></div>
+
+        <div class="w-full max-w-4xl relative z-10 px-6">
+            <div class="text-center mb-16 md:mb-24">
+                <span class="font-sans uppercase tracking-[0.25em] md:tracking-[0.6em] text-gold text-[11px] md:text-[9px] mb-4 md:mb-6 block opacity-90">Exclusividad</span>
+                <h2 class="text-5xl md:text-[8vw] font-display uppercase tracking-[-0.04em] leading-none mb-6 md:mb-8 text-cream">Tu Mesa</h2>
+                <p class="font-sans font-normal text-cream/70 md:text-cream/50 max-w-md mx-auto text-[14px] md:text-[15px] leading-[1.6] md:leading-[1.8]">
+                    Asegura tu lugar en la experiencia culinaria más cruda y premium de Mosquera.
+                </p>
+            </div>
+
+            <form class="space-y-8 md:space-y-16">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16">
+                    <div class="relative">
+                        <input type="text" class="hover-target w-full bg-transparent border-b border-white/20 md:border-white/10 pb-4 md:pb-5 text-cream font-serif text-2xl md:text-3xl focus:outline-none focus:border-gold transition-colors duration-300 placeholder-cream/30 md:placeholder-cream/20" placeholder="Nombre completo">
+                    </div>
+                    <div class="relative">
+                        <input type="tel" class="hover-target w-full bg-transparent border-b border-white/20 md:border-white/10 pb-4 md:pb-5 text-cream font-serif text-2xl md:text-3xl focus:outline-none focus:border-gold transition-colors duration-300 placeholder-cream/30 md:placeholder-cream/20" placeholder="Teléfono">
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-16 pt-2 md:pt-4">
+                    <div class="relative">
+                        <span class="text-[11px] md:text-[9px] font-sans uppercase tracking-[0.25em] md:tracking-[0.4em] text-cream/50 md:text-cream/30 absolute -top-5 md:-top-6 left-0">Fecha</span>
+                        <input type="date" class="hover-target w-full bg-transparent border-b border-white/20 md:border-white/10 pb-3 md:pb-4 text-cream font-sans font-light focus:outline-none focus:border-gold transition-colors duration-300" style="color-scheme: dark;">
+                    </div>
+                    <div class="relative">
+                        <span class="text-[11px] md:text-[9px] font-sans uppercase tracking-[0.25em] md:tracking-[0.4em] text-cream/50 md:text-cream/30 absolute -top-5 md:-top-6 left-0">Hora</span>
+                        <input type="time" class="hover-target w-full bg-transparent border-b border-white/20 md:border-white/10 pb-3 md:pb-4 text-cream font-sans font-light focus:outline-none focus:border-gold transition-colors duration-300" style="color-scheme: dark;">
+                    </div>
+                    <div class="relative">
+                        <span class="text-[11px] md:text-[9px] font-sans uppercase tracking-[0.25em] md:tracking-[0.4em] text-cream/50 md:text-cream/30 absolute -top-5 md:-top-6 left-0">Huéspedes</span>
+                        <select class="hover-target w-full bg-transparent border-b border-white/20 md:border-white/10 pb-3 md:pb-4 text-cream font-sans font-light focus:outline-none focus:border-gold transition-colors duration-300 appearance-none">
+                            <option value="2" class="bg-[#120d08]">2 Personas</option>
+                            <option value="3" class="bg-[#120d08]">3 Personas</option>
+                            <option value="4" class="bg-[#120d08]">4 Personas</option>
+                            <option value="5+" class="bg-[#120d08]">5+ Personas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="pt-10 md:pt-16 text-center">
+                    <button type="button" class="hover-target btn-luxury border border-gold px-12 md:px-14 py-4 md:py-5 rounded-[2rem] inline-flex justify-center items-center group w-full md:w-auto">
+                        <span class="font-sans text-[12px] md:text-[10px] tracking-[0.25em] md:tracking-[0.4em] uppercase text-gold group-hover:text-dark font-bold">Confirmar Solicitud</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- 5.5 GOOGLE MAPS PREMIUM (Elegant screenshot cards with location link) -->
+    <section id="ubicacion" class="py-32 bg-[#0b0907] relative overflow-hidden transition-all duration-1000">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <span class="font-sans uppercase tracking-[0.4em] text-gold text-[11px] mb-4 block">Ubicación</span>
+            <h2 class="text-4xl md:text-6xl font-display uppercase tracking-[-0.04em] text-cream mb-12">Cómo llegar</h2>
+            
+            <div class="relative max-w-4xl mx-auto rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl aspect-[16/9] md:aspect-[21/9]">
+                <!-- Static map with dark moody styling overlay -->
+                <div class="absolute inset-0 bg-black/40 z-10 pointer-events-none mix-blend-multiply"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent z-20 pointer-events-none"></div>
+                
+                <!-- Unsplash map representation styled to luxury standards -->
+                <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=65" alt="Ubicación en Mosquera" class="w-full h-full object-cover grayscale opacity-60">
+                
+                <!-- Floating Pin Card -->
+                <div class="absolute inset-0 flex flex-col justify-center items-center z-30 p-6">
+                    <div class="bg-charcoal/90 backdrop-blur-md border border-white/15 p-6 rounded-[1.6rem] max-w-sm text-center shadow-2xl">
+                        <i class="ph ph-map-pin text-3xl text-gold mb-3 inline-block"></i>
+                        <h4 class="font-serif text-xl font-bold mb-2">Visítanos en Mosquera</h4>
+                        <p class="font-sans text-xs text-cream/60 leading-relaxed mb-6">Calle Principal #12-34, frente al Parque Histórico. Parqueadero privado exclusivo.</p>
+                        <a href="https://wa.me/573142017382?text=%C2%A1Hola%2C%20Mis%20Mar%C3%ADas%20Al%20Car%C3%B3n%21%20Me%20gustar%C3%ADa%20obtener%20direcciones%20para%20llegar%20al%20local." target="_blank" class="hover-target btn-luxury-solid px-6 py-3 rounded-full text-xs font-sans uppercase tracking-widest inline-flex items-center gap-2">
+                            <span>Abrir Ubicación</span>
+                            <i class="ph ph-arrow-square-out"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FOOTER -->
+    <footer class="bg-[#0b0907] py-24 md:py-48 border-t border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-12 border-b border-white/5 pb-16 md:pb-20">
+                
+                <div class="lg:col-span-2 md:pr-12">
+                    <img decoding="async" loading="lazy" src="https://res.cloudinary.com/dfj0ckm10/image/upload/q_auto/f_auto/v1779911731/ChatGPT_Image_May_27_2026_02_55_11_PM_xu2k4b.png" alt="Logo" class="w-20 md:w-32 mb-6 md:mb-10 filter brightness-150">
+                    <p class="font-sans font-normal text-cream/50 md:text-cream/40 text-[14px] md:text-[13px] leading-[1.6] md:leading-[1.8] max-w-sm">
+                        La cima de la parrilla colombiana. Fuego, humo, arte y lujo en un espacio diseñado para el culto visual y sensorial.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-sans uppercase tracking-[0.25em] md:tracking-[0.4em] text-gold text-[11px] md:text-[9px] mb-6 md:mb-8 opacity-90">Locación</h4>
+                    <ul class="space-y-3 md:space-y-4 font-sans text-[14px] md:text-[13px] text-cream/70 md:text-cream/50 font-light">
+                        <li>Calle Principal #12-34</li>
+                        <li>Mosquera, Cundinamarca</li>
+                        <li class="pt-4 md:pt-6"><a href="https://wa.me/573142017382?text=%C2%A1Hola%21%20Me%20gustar%C3%ADa%20obtener%20la%20direcci%C3%B3n%20exacta%20para%20visitar%20el%20restaurante." target="_blank" class="hover-target text-cream border-b border-white/20 pb-1 hover:border-gold hover:text-gold transition-colors duration-300 text-[11px] md:text-[10px] uppercase tracking-[0.2em] md:tracking-widest font-medium">Google Maps</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-sans uppercase tracking-[0.25em] md:tracking-[0.4em] text-gold text-[11px] md:text-[9px] mb-6 md:mb-8 opacity-90">Contacto</h4>
+                    <ul class="space-y-3 md:space-y-4 font-sans text-[14px] md:text-[13px] text-cream/70 md:text-cream/50 font-light">
+                        <li><a href="mailto:reservas@mismarias.com" class="hover-target hover:text-gold transition-colors duration-300">reservas@mismarias.com</a></li>
+                        <li><a href="https://wa.me/573142017382?text=%C2%A1Hola%20Mis%20Mar%C3%ADas%21%20Quiero%20hacer%20una%20consulta." target="_blank" class="hover-target hover:text-gold transition-colors duration-300">+57 314 201 7382</a></li>
+                        <li class="pt-4 md:pt-6 flex gap-6 md:gap-8">
+                            <a href="#" class="hover-target text-cream hover:text-gold transition-colors duration-300 uppercase text-[11px] md:text-[10px] tracking-[0.25em] md:tracking-[0.3em] font-medium">IG</a>
+                            <a href="#" class="hover-target text-cream hover:text-gold transition-colors duration-300 uppercase text-[11px] md:text-[10px] tracking-[0.25em] md:tracking-[0.3em] font-medium">FB</a>
+                            <a href="#" class="hover-target text-cream hover:text-gold transition-colors duration-300 uppercase text-[11px] md:text-[10px] tracking-[0.25em] md:tracking-[0.3em] font-medium">TK</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center pt-8 md:pt-10 text-[11px] md:text-[9px] font-sans uppercase tracking-[0.25em] md:tracking-[0.3em] text-cream/40 md:text-cream/30 gap-6 md:gap-8 text-center md:text-left font-medium md:font-normal">
+                <p>&copy; 2026 Mis Marías Al Carbón. Hype Culinario.</p>
+                <div class="flex gap-6 md:gap-8">
+                    <a href="#" class="hover-target hover:text-cream transition-colors duration-500">Privacidad</a>
+                    <a href="#" class="hover-target hover:text-cream transition-colors duration-500">Términos</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const isMobile = window.innerWidth < 768;
+
+            const menuData = [
+                // Real local uploaded photo asset mapping: IMG_3390.jpg is a real photo of food
+                { id: 1, category: 'hamburguesas', name: 'María Gabi', price: '$24.000', desc: 'Pan artesanal, res premium, tocineta ahumada, mozzarella fundido.', img: 'IMG_3390.jpg' },
+                { id: 2, category: 'hamburguesas', name: 'María Fernanda', price: '$18.000', desc: 'Carne de res, tocineta, queso mozzarella, champiñones, huevo frito.', img: 'https://images.unsplash.com/photo-1594212202065-661da3ba7a8b?auto=format&fit=crop&w=800&q=65' },
+                { id: 3, category: 'hamburguesas', name: 'María Paulina', price: '$26.000', desc: 'Carne de res, jamón italiano, champiñones, madurito, cebolla caramelizada.', img: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=800&q=65' },
+                { id: 4, category: 'hamburguesas', name: 'María Valen', price: '$23.000', desc: 'Pechuga asada al carbón, mozzarella, jamón, champiñones y aguacate.', img: 'https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=800&q=65' },
+                { id: 5, category: 'perros', name: 'Ana Gourmet', price: '$15.500', desc: 'Salchicha americana, tocineta, mozzarella, aguacate y champiñones.', img: 'https://images.unsplash.com/photo-1590165482156-f564162e05b1?auto=format&fit=crop&w=800&q=65' },
+                { id: 6, category: 'salchipapas', name: 'Salchipapota', price: '$22.000', desc: 'Salchicha long, doble jamón ahumado, mozzarella. Creado para compartir.', img: 'https://images.unsplash.com/photo-1585647347384-2593bc35786b?auto=format&fit=crop&w=800&q=65' },
+            ];
+
+            const menuListContainer = document.getElementById('editorial-menu-list');
+            const catBtns = document.querySelectorAll('.cat-btn');
+
+            const renderCardsMenu = (category) => {
+                const items = menuData.filter(item => item.category === category);
+                
+                // Timing más veloz en UI (0.2s)
+                gsap.to(menuListContainer, {opacity: 0, y: 15, duration: 0.2, ease: "power2.inOut", onComplete: () => {
+                    menuListContainer.innerHTML = '';
+                    
+                    items.forEach((item) => {
+                        const card = document.createElement('div');
+                        card.className = 'menu-item group flex flex-col hover-target';
+                        
+                        // Local assets have safety fallback logic
+                        const defaultImg = item.category === 'hamburguesas' ? 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=65' : item.img;
+                        const srcPath = item.img;
+
+                        // Mensaje de pedido dinámico para WhatsApp por cada plato de la carta
+                        const encodedItemMsg = encodeURIComponent(`¡Hola! Me gustaría ordenar el plato "${item.name}" (${item.price}) de la carta.`);
+
+                        card.innerHTML = `
+                            <div class="aspect-[3/4] overflow-hidden relative mb-6 md:mb-8 rounded-sm">
+                                <img decoding="async" loading="lazy" src="${srcPath}" onerror="this.onerror=null; this.src='${defaultImg}';" class="w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-500 ease-out opacity-90 md:opacity-90 group-hover:opacity-100 filter contrast-115 saturate-115">
+                                <div class="absolute inset-0 bg-[#120d08]/10 group-hover:bg-transparent transition-colors duration-500 pointer-events-none mix-blend-multiply"></div>
+                            </div>
+                            <div class="flex flex-col relative z-10 px-2 md:px-0">
+                                <div class="flex flex-col items-start mb-4 md:mb-6 gap-1 md:gap-2">
+                                    <h3 class="text-3xl md:text-4xl lg:text-5xl font-display uppercase tracking-[-0.04em] text-cream">${item.name}</h3>
+                                    <span class="text-gold font-sans text-[11px] md:text-[11px] tracking-[0.25em] md:tracking-[0.3em] uppercase opacity-90 font-medium">${item.price}</span>
+                                </div>
+                                <p class="text-cream/60 md:text-cream/50 text-[14px] md:text-[13px] leading-[1.6] md:leading-[1.8] font-light max-w-sm mb-6 md:mb-10">
+                                    ${item.desc}
+                                </p>
+                                <div class="mt-auto">
+                                    <a href="https://wa.me/573142017382?text=${encodedItemMsg}" target="_blank" class="inline-block border-b border-white/20 pb-1 text-[11px] md:text-[10px] uppercase tracking-[0.25em] md:tracking-[0.3em] text-cream/80 md:text-cream/70 group-hover:text-gold group-hover:border-gold transition-colors duration-300 font-semibold md:font-normal">
+                                        Ordenar
+                                    </a>
+                                </div>
+                            </div>
+                        `;
+                        menuListContainer.appendChild(card);
+                    });
+
+                    if(!isMobile) addHoverEvents();
+                    
+                    // Reveal más ágil y moderno
+                    gsap.to(menuListContainer, {opacity: 1, y: 0, duration: 0.4, ease: "power2.out"});
+                    gsap.fromTo(menuListContainer.children, 
+                        { opacity: 0, y: 30 },
+                        { opacity: 1, y: 0, duration: isMobile ? 0.55 : 0.8, stagger: 0.1, ease: "expo.out" }
+                    );
+                }});
+            };
+
+            catBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    catBtns.forEach(b => {
+                        b.classList.remove('active', 'border-gold', 'text-dark', 'bg-gold', 'font-semibold');
+                        b.classList.add('border-white/5', 'text-cream/60', 'md:text-cream/40');
+                    });
+                    e.target.classList.add('active', 'border-gold', 'text-dark', 'bg-gold', 'font-semibold');
+                    e.target.classList.remove('border-white/5', 'text-cream/60', 'md:text-cream/40');
+                    renderCardsMenu(e.target.getAttribute('data-cat'));
+                });
+            });
+
+            renderCardsMenu('hamburguesas');
+
+            const addHoverEvents = () => {
+                document.querySelectorAll('.hover-target, a, button, select, input').forEach(el => {
+                    el.addEventListener('mouseenter', () => document.body.classList.add('hovering-link'));
+                    el.addEventListener('mouseleave', () => document.body.classList.remove('hovering-link'));
+                });
+            };
+
+            // --- SMOOTH HIDE/SHOW NAVBAR ---
+            let lastScrollY = window.scrollY;
+            const navbarEl = document.getElementById('navbar');
+            
+            window.addEventListener('scroll', () => {
+                const currentScrollY = window.scrollY;
+                
+                // Scroll progress thin bar
+                const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progressWidth = totalHeight > 0 ? (currentScrollY / totalHeight) * 100 : 0;
+                document.getElementById('scroll-progress').style.width = `${progressWidth}%`;
+
+                // Navbar Show/Hide logic
+                if (currentScrollY > lastScrollY && currentScrollY > 100) {
+                    // Scrolling down - Hide
+                    navbarEl.style.transform = 'translate3d(-50%, -150%, 0)';
+                    navbarEl.style.opacity = '0';
+                } else {
+                    // Scrolling up - Show
+                    navbarEl.style.transform = 'translate3d(-50%, 0, 0)';
+                    navbarEl.style.opacity = '1';
+                }
+                lastScrollY = currentScrollY;
+
+                // Section transitions: dynamically change fire light / atmosphere colors slightly based on depth
+                const depthRatio = Math.min(1, currentScrollY / (totalHeight || 1));
+                const ambientLight = document.getElementById('ambient-fire-light');
+                if (ambientLight) {
+                    // Gradual warm adjustment as you scroll into different section climates
+                    ambientLight.style.opacity = `${0.3 + (depthRatio * 0.4)}`;
+                }
+
+                // Sticky CTA mobile display
+                const stickyCTA = document.getElementById('mobile-sticky-cta');
+                if (isMobile) {
+                    if (currentScrollY > window.innerHeight * 0.8) {
+                        stickyCTA.classList.remove('translate-y-[150%]', 'opacity-0');
+                        stickyCTA.classList.add('translate-y-0', 'opacity-100');
+                    } else {
+                        stickyCTA.classList.add('translate-y-[150%]', 'opacity-0');
+                        stickyCTA.classList.remove('translate-y-0', 'opacity-100');
+                    }
+                }
+            });
+
+            // --- FULLSCREEN MOBILE MENU LOGIC ---
+            const hamburgerBtn = document.getElementById('hamburger-menu-btn');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+            const mobileOverlay = document.getElementById('mobile-menu-overlay');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+            const openMobileMenu = () => {
+                mobileOverlay.classList.add('active');
+                mobileOverlay.style.pointerEvents = 'auto';
+                gsap.fromTo('.mobile-nav-link', 
+                    { y: 40, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, delay: 0.2, ease: "power3.out" }
+                );
+            };
+
+            const closeMobileMenu = () => {
+                mobileOverlay.classList.remove('active');
+                mobileOverlay.style.pointerEvents = 'none';
+            };
+
+            hamburgerBtn.addEventListener('click', openMobileMenu);
+            closeMenuBtn.addEventListener('click', closeMobileMenu);
+            mobileLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
+
+
+            // --- HIGH PERFORMANCE CUSTOM CURSOR (Desktop only) ---
+            if (!isMobile) {
+                const cursor = document.getElementById('custom-cursor');
+                const cursorDot = document.getElementById('custom-cursor-dot');
+                let targetX = window.innerWidth / 2;
+                let targetY = window.innerHeight / 2;
+                let curX = targetX;
+                let curY = targetY;
+                let dotX = targetX;
+                let dotY = targetY;
+
+                window.addEventListener('mousemove', (e) => {
+                    targetX = e.clientX;
+                    targetY = e.clientY;
+                });
+
+                const tick = () => {
+                    // Smooth lerping follow for high-end feel
+                    curX += (targetX - curX) * 0.15;
+                    curY += (targetY - curY) * 0.15;
+                    cursor.style.transform = `translate3d(${curX}px, ${curY}px, 0) translate3d(-50%, -50%, 0)`;
+
+                    dotX += (targetX - dotX) * 0.35;
+                    dotY += (targetY - dotY) * 0.35;
+                    cursorDot.style.transform = `translate3d(${dotX}px, ${dotY}px, 0) translate3d(-50%, -50%, 0)`;
+
+                    requestAnimationFrame(tick);
+                };
+                requestAnimationFrame(tick);
+
+                // Hover states that morph/scale cursorDot and Ring
+                document.querySelectorAll('.hover-target, a, button, select, input').forEach(el => {
+                    el.addEventListener('mouseenter', () => {
+                        cursor.style.width = '64px';
+                        cursor.style.height = '64px';
+                        cursor.style.borderColor = '#FFE6A7';
+                        cursor.style.backgroundColor = 'rgba(245, 196, 81, 0.08)';
+                        cursorDot.style.transform = `translate3d(${dotX}px, ${dotY}px, 0) translate3d(-50%, -50%, 0) scale(1.5)`;
+                        cursorDot.style.backgroundColor = '#FFE6A7';
+                    });
+                    el.addEventListener('mouseleave', () => {
+                        cursor.style.width = '32px';
+                        cursor.style.height = '32px';
+                        cursor.style.borderColor = 'rgba(245, 196, 81, 0.45)';
+                        cursor.style.backgroundColor = 'transparent';
+                        cursorDot.style.transform = `translate3d(${dotX}px, ${dotY}px, 0) translate3d(-50%, -50%, 0) scale(1)`;
+                        cursorDot.style.backgroundColor = '#F5C451';
+                    });
+                });
+            }
+
+            // --- GENERATIVE WEB AUDIO API FIRE SOUNDS (Super light & epic) ---
+            let audioCtx = null;
+            let playSound = false;
+            const audioToggle = document.getElementById('audio-toggle');
+            const audioIcon = document.getElementById('audio-icon');
+            const audioLabel = document.getElementById('audio-status-label');
+
+            const initFireSound = () => {
+                if (audioCtx) return;
+                
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // 1. Warm rumble (Low pass filtered pink/brownian noise)
+                const bufferSize = 2 * audioCtx.sampleRate;
+                const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+                
+                let lastOut = 0.0;
+                for (let i = 0; i < bufferSize; i++) {
+                    const white = Math.random() * 2 - 1;
+                    // Brownian/pink noise filter
+                    output[i] = (lastOut + (0.02 * white)) / 1.02;
+                    lastOut = output[i];
+                    output[i] *= 3.5; // Gain multiplier
+                }
+                
+                const rumbleSource = audioCtx.createBufferSource();
+                rumbleSource.buffer = noiseBuffer;
+                rumbleSource.loop = true;
+                
+                const lowpassFilter = audioCtx.createBiquadFilter();
+                lowpassFilter.type = 'lowpass';
+                lowpassFilter.frequency.setValueAtTime(140, audioCtx.currentTime);
+                
+                const masterGain = audioCtx.createGain();
+                masterGain.gain.setValueAtTime(0.04, audioCtx.currentTime); // Sutil, ultra-bajo
+                
+                rumbleSource.connect(lowpassFilter);
+                lowpassFilter.connect(masterGain);
+                
+                // 2. Crackling impulses (synthesized high frequency snaps)
+                const crackleNode = audioCtx.createScriptProcessor(4096, 0, 1);
+                crackleNode.onaudioprocess = (e) => {
+                    const buffer = e.outputBuffer.getChannelData(0);
+                    for (let i = 0; i < buffer.length; i++) {
+                        buffer[i] = 0;
+                        // Sudden random micro impulses
+                        if (Math.random() < 0.00035) {
+                            buffer[i] = (Math.random() * 2 - 1) * 0.18; // Crack snap amplitude
+                        }
+                    }
+                };
+
+                const bandpassFilter = audioCtx.createBiquadFilter();
+                bandpassFilter.type = 'bandpass';
+                bandpassFilter.frequency.setValueAtTime(1500, audioCtx.currentTime);
+                bandpassFilter.Q.setValueAtTime(3.0, audioCtx.currentTime);
+
+                crackleNode.connect(bandpassFilter);
+                bandpassFilter.connect(masterGain);
+
+                masterGain.connect(audioCtx.destination);
+                
+                rumbleSource.start(0);
+                audioToggle.dataset.active = "true";
+            };
+
+            audioToggle.addEventListener('click', () => {
+                if (!audioCtx) {
+                    initFireSound();
+                    playSound = true;
+                    audioIcon.className = "ph ph-speaker-high text-base text-gold";
+                    if (audioLabel) audioLabel.innerText = "Encendido";
+                } else if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                    audioIcon.className = "ph ph-speaker-high text-base text-gold";
+                    if (audioLabel) audioLabel.innerText = "Encendido";
+                } else if (audioCtx.state === 'running') {
+                    audioCtx.suspend();
+                    audioIcon.className = "ph ph-speaker-slash text-base text-cream/60";
+                    if (audioLabel) audioLabel.innerText = "Apagado";
+                }
+            });
+
+
+            // --- LÓGICA DE EMBERS (Desktop only) ---
+            if (!isMobile) {
+                const canvas = document.getElementById('fire-embers');
+                const ctx = canvas.getContext('2d');
+                let particles = [];
+                const resizeCanvas = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+                window.addEventListener('resize', resizeCanvas);
+                resizeCanvas();
+
+                class Particle {
+                    constructor() {
+                        this.x = Math.random() * canvas.width;
+                        this.y = canvas.height + Math.random() * 100;
+                        this.size = Math.random() * 2 + 0.5;
+                        this.speedY = Math.random() * -1.5 - 0.5;
+                        this.speedX = Math.random() * 1 - 0.5;
+                        this.life = Math.random() * 100 + 50;
+                        this.opacity = 1;
+                        this.color = Math.random() > 0.5 ? '#F5C451' : '#C2410C';
+                    }
+                    update() {
+                        this.x += this.speedX + (Math.sin(Date.now() * 0.001 + this.y) * 0.5);
+                        this.y += this.speedY;
+                        this.life--;
+                        this.opacity = Math.max(0, this.life / 100);
+                        if(this.life <= 0) {
+                            this.y = canvas.height + 10;
+                            this.life = Math.random() * 100 + 50;
+                            this.opacity = 1;
+                        }
+                    }
+                    draw() {
+                        ctx.beginPath();
+                        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(${this.color === '#F5C451' ? '245,196,81' : '194,65,12'}, ${this.opacity})`;
+                        ctx.shadowBlur = 10; ctx.shadowColor = this.color; ctx.fill();
+                    }
+                }
+                for(let i=0; i<30; i++) particles.push(new Particle());
+                const renderParticles = () => {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    particles.forEach(p => { p.update(); p.draw(); });
+                    requestAnimationFrame(renderParticles);
+                };
+                renderParticles();
+
+                // LENIS SMOOTH SCROLL (Configuración premium y responsiva)
+                const lenis = new Lenis({ 
+                    duration: 0.9, 
+                    smoothWheel: true,
+                    wheelMultiplier: 0.9,
+                    touchMultiplier: 1,
+                    easing: (t) => 1 - Math.pow(1 - t, 3)
+                });
+                function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+                requestAnimationFrame(raf);
+            }
+
+            // GSAP ANIMATIONS (Más ágiles, menos drag)
+            gsap.registerPlugin(ScrollTrigger);
+            
+            const tlInit = gsap.timeline();
+            tlInit.to("#loader-progress", { width: "100%", duration: 1.2, ease: "power2.inOut" })
+                  .to("#loader", { yPercent: -100, duration: 0.8, ease: "expo.inOut" })
+                  .to("#navbar", { opacity: 1, y: 0, duration: 0.8, ease: "expo.out" }, "-=0.3")
+                  .from(".hero-content > *", { y: 30, opacity: 0, duration: isMobile ? 0.6 : 1, stagger: 0.15, ease: "expo.out" }, "-=0.6");
+
+            let mm = gsap.matchMedia();
+
+            mm.add("(min-width: 768px)", () => {
+                // Historia Pinned
+                gsap.timeline({
+                    scrollTrigger: {
+                        trigger: "#story-section",
+                        start: "top top",
+                        end: "+=100%",
+                        pin: true,
+                        scrub: 1
+                    }
+                })
+                .to("#story-img-overlay", { opacity: 0, duration: 1 })
+                .to("#story-img", { scale: 1, duration: 1.5 }, 0)
+                .from(".story-reveal", { y: 30, opacity: 0, stagger: 0.2, duration: 1, ease: "expo.out" }, 0.2);
+
+                // Parallax suave
+                gsap.utils.toArray('.gs-parallax').forEach(el => {
+                    const speed = parseFloat(el.getAttribute('data-speed')) || 1;
+                    gsap.to(el, {
+                        yPercent: (1 - speed) * 100,
+                        ease: "none",
+                        scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: 1 }
+                    });
+                });
+            });
+
+            mm.add("(max-width: 767px)", () => {
+                // Reveal simple sin lag en móvil
+                gsap.from(".story-reveal", {
+                    scrollTrigger: { trigger: "#story-section", start: "top 80%" },
+                    y: 20, opacity: 0, stagger: 0.15, duration: 0.55, ease: "expo.out"
+                });
+            });
+
+            // Evitar bugs de back navigation en Safari
+            window.addEventListener("pageshow", () => {
+                document.body.style.opacity = "1";
+            });
+
+        });
+    </script>
+</body>
+</html>
